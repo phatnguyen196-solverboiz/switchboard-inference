@@ -65,7 +65,7 @@ export function fixture(name) {
   };
 }
 
-export function compatible(base, model, key) {
+export function compatible(base, model, key, system) {
   return async function* (text, signal) {
     const res = await fetch(base.replace(/\/$/, "") + "/chat/completions", {
       method: "POST",
@@ -76,7 +76,10 @@ export function compatible(base, model, key) {
       },
       body: JSON.stringify({
         model,
-        messages: [{ role: "user", content: text }],
+        messages: [
+          ...(system ? [{ role: "system", content: system }] : []),
+          { role: "user", content: text },
+        ],
         stream: true,
         stream_options: { include_usage: true },
       }),

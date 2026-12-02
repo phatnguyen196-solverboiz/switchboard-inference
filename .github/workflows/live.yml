@@ -1,0 +1,35 @@
+name: Exercise local language models
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: docker run -d --name models -p 127.0.0.1:11434:11434 ollama/ollama:0.12.11
+      - run: curl -fsS --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:11434/api/version
+      - run: docker exec models ollama pull qwen2.5:0.5b
+      - run: docker exec models ollama pull qwen2.5:1.5b
+      - name: Send three requests through the HTTP gateway
+        env:
+          SMALL_URL: http://127.0.0.1:11434/v1
+          LARGE_URL: http://127.0.0.1:11434/v1
+          SMALL_MODEL: qwen2.5:0.5b
+          LARGE_MODEL: qwen2.5:1.5b
+          SMALL_SYSTEM: The workshop opens Monday to Friday 09:00 to 17:00 and delivers in three business days. Answer in one short sentence.
+          LARGE_SYSTEM: The workshop opens Monday to Friday 09:00 to 17:00 and delivers in three business days. Answer in one short sentence.
+        run: |
+          node server.mjs &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl -fsS --retry 10 --retry-delay 1 --retry-connrefused http://127.0.0.1:8787/metrics
+          node live.mjs /tmp/live-models.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-models
+          path: /tmp/live-models.json

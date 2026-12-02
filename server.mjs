@@ -97,7 +97,12 @@ if (
     if (url && !env[prefix + "_MODEL"])
       throw Error(prefix + "_MODEL is required");
     providers[name] = url
-      ? compatible(url, env[prefix + "_MODEL"], env[prefix + "_KEY"])
+      ? compatible(
+          url,
+          env[prefix + "_MODEL"],
+          env[prefix + "_KEY"],
+          env[prefix + "_SYSTEM"],
+        )
       : fixture(name);
     prices[name] = [
       Number(env[prefix + "_INPUT_RATE"] ?? (name === "small" ? 0.2 : 2)),

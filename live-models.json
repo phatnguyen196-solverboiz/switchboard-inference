@@ -1,0 +1,33 @@
+{
+  "method": "One local CPU smoke run. Route and cache equality are checked; generated prose is recorded.",
+  "models": [
+    {
+      "name": "qwen2.5:1.5b",
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+    },
+    {
+      "name": "qwen2.5:0.5b",
+      "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67"
+    }
+  ],
+  "cases": [
+    {
+      "prompt": "What are your opening hours?",
+      "route": "small",
+      "answer": "My working hours are from Mondays to Fridays, specifically from 09:00 to 17:00.",
+      "elapsed_ms": 2117
+    },
+    {
+      "prompt": "Operating hours",
+      "route": "cache",
+      "answer": "My working hours are from Mondays to Fridays, specifically from 09:00 to 17:00.",
+      "elapsed_ms": 3
+    },
+    {
+      "prompt": "Compare your workshop opening hours with delivery time, in one sentence.",
+      "route": "large",
+      "answer": "The workshop runs for a total of five days from Monday to Friday between 09:00 and 17:00 each day, delivered over three business days starting immediately following the sessions.",
+      "elapsed_ms": 5599
+    }
+  ]
+}

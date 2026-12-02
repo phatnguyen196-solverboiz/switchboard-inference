@@ -18,6 +18,8 @@ The compact semantic cache uses binary word vectors with curated support-domain 
 
 Configure each upstream independently with `SMALL_URL`, `SMALL_MODEL`, `SMALL_KEY` and their `LARGE_` equivalents. The URL is the OpenAI-compatible base ending in `/v1`. A running local server can omit its key. The first provider can fail over before it emits text. A failure after text starts is signaled to the client as an interrupted stream. Provider calls share the request deadline.
 
+Set `SMALL_SYSTEM` and `LARGE_SYSTEM` to supply each model with the workshop policy. The [live CPU run](live-models.json) used Ollama to route requests to Qwen2.5 0.5B and 1.5B. The paraphrased FAQ returned an identical cached answer in 3 ms in this run. The complex prompt reached the larger model and produced an imprecise comparison. The [workflow](https://github.com/phatnguyen196-solverboiz/switchboard-inference/actions/runs/46883262389) checks routes and cache equality.
+
 `/metrics` exposes Prometheus counters for requests, errors, completions, cache hits, fallback attempts, missing usage, cumulative latency and estimated USD. Configure `SMALL_INPUT_RATE`, `SMALL_OUTPUT_RATE`, `LARGE_INPUT_RATE` and `LARGE_OUTPUT_RATE` in USD per million tokens. Defaults are illustrative. Missing upstream token usage produces a null cost. Partial requests may incur provider charges outside this estimator.
 
 ## Evidence

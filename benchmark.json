@@ -1,0 +1,21 @@
+{
+  "fixture": "8 authored cases, repeated 5 times in order. Fixed provider responses and simulated waits.",
+  "runs": {
+    "always_large": {
+      "correct": 40,
+      "total": 40,
+      "p95_ms": 16,
+      "mean_ms": 15.74,
+      "estimated_usd": 0.0037700000000000016,
+      "cache_hits": 0
+    },
+    "routed": {
+      "correct": 40,
+      "total": 40,
+      "p95_ms": 15.99,
+      "mean_ms": 7.06,
+      "estimated_usd": 0.0017346,
+      "cache_hits": 22
+    }
+  }
+}

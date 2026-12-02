@@ -1,0 +1,13 @@
+{
+  "name": "switchboard-inference",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "benchmark": "node benchmark.mjs"
+  }
+}

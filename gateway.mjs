@@ -145,6 +145,7 @@ export class Gateway {
     const route = !baseline && entry ? "small" : "large";
     const cached = !baseline && entry && this.cache.get(entry);
     try {
+      signal.throwIfAborted();
       if (cached && cached.expires > this.now()) {
         this.stats.hits++;
         this.stats.completed++;
@@ -167,6 +168,7 @@ export class Gateway {
             }
             if (event.usage) usage = event.usage;
           }
+          signal.throwIfAborted();
           if (!answer) throw Error("Empty completion");
         } catch (error) {
           this.stats.provider_errors++;

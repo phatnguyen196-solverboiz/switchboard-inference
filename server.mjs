@@ -27,7 +27,8 @@ export function server(gateway) {
       }
       input = JSON.parse(Buffer.concat(chunks));
       if (
-        input.messages?.length !== 1 ||
+        !Array.isArray(input?.messages) ||
+        input.messages.length !== 1 ||
         input.messages[0]?.role !== "user" ||
         typeof input.messages[0].content !== "string" ||
         !input.messages[0].content.trim() ||
